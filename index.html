@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReSkill | Practical Skill Development</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="#" onclick="showPage('home')">Re<span>Skill</span></a>
+
+    <nav class="main-nav">
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('profile')">My Profile</button>
+        <button onclick="showPage('dashboard')">Dashboard</button>
+        <button onclick="showPage('careers')">Careers</button>
+        <button onclick="showPage('assessment')">Assessment</button>
+        <button onclick="showPage('practice')">Practice Lab</button>
+        <button onclick="showPage('roadmap')">Roadmap</button>
+        <button onclick="showPage('progress')">Progress</button>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HOME -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">LEARN · PRACTICE · IMPROVE</span>
+                <h1>Don't just learn skills.<br><span>Prove them.</span></h1>
+                <p>
+                    ReSkill helps students understand their practical skill level,
+                    identify weaknesses, practise real-world tasks and track
+                    their improvement over time.
+                </p>
+                <div class="hero-actions">
+                    <button class="primary-btn" onclick="showPage('profile')">Set Up My Profile</button>
+                    <button class="secondary-btn" onclick="showPage('careers')">Explore Careers</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <span class="visual-icon">🎯</span>
+                    <h3>Know Your Level</h3>
+                    <p>Understand what you can actually do.</p>
+                </div>
+                <div class="visual-card">
+                    <span class="visual-icon">🧠</span>
+                    <h3>Practise Smart</h3>
+                    <p>Work on the skills that need improvement.</p>
+                </div>
+                <div class="visual-card">
+                    <span class="visual-icon">📈</span>
+                    <h3>Track Growth</h3>
+                    <p>See your progress through practice.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-heading">
+            <span class="eyebrow">THE RESKILL APPROACH</span>
+            <h2>From learning to practical ability</h2>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card">
+                <span>01</span>
+                <h3>Assess</h3>
+                <p>Evaluate your current skills through questions and practical tasks.</p>
+            </article>
+            <article class="feature-card">
+                <span>02</span>
+                <h3>Practise</h3>
+                <p>Complete activities designed around your selected career.</p>
+            </article>
+            <article class="feature-card">
+                <span>03</span>
+                <h3>Improve</h3>
+                <p>Receive feedback and recommendations based on your attempts.</p>
+            </article>
+            <article class="feature-card">
+                <span>04</span>
+                <h3>Track</h3>
+                <p>Monitor your skill scores, completed sessions and consistency.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="page">
+        <div class="section-heading">
+            <span class="eyebrow">STUDENT DETAILS</span>
+            <h2>My Student Profile</h2>
+            <p>Set up your profile to keep your learning journey organised.</p>
+        </div>
+
+        <div class="panel profile-panel">
+            <form id="profile-form">
+                <div class="form-grid">
+                    <label>
+                        Student Name
+                        <input id="student-name" required placeholder="Enter your name">
+                    </label>
+                    <label>
+                        College / University
+                        <input id="student-college" required placeholder="Enter college name">
+                    </label>
+                    <label>
+                        Course / Degree
+                        <input id="student-course" required placeholder="e.g. B.Tech Computer Science">
+                    </label>
+                    <label>
+                        Current Year
+                        <select id="student-year" required>
+                            <option value="">Select year</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                        </select>
+                    </label>
+                    <label>
+                        Current Semester
+                        <select id="student-semester" required>
+                            <option value="">Select semester</option>
+                            <option>1st Semester</option>
+                            <option>2nd Semester</option>
+                            <option>3rd Semester</option>
+                            <option>4th Semester</option>
+                            <option>5th Semester</option>
+                            <option>6th Semester</option>
+                            <option>7th Semester</option>
+                            <option>8th Semester</option>
+                        </select>
+                    </label>
+                </div>
+                <button class="primary-btn" type="submit">Save Profile</button>
+            </form>
+
+            <div id="profile-summary" class="profile-summary"></div>
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+        <div class="section-heading">
+            <span class="eyebrow">YOUR LEARNING SPACE</span>
+            <h2>Student Dashboard</h2>
+            <p id="welcome-message">Welcome to your ReSkill dashboard.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>Overall Score</span>
+                <strong id="overall-score">0%</strong>
+            </div>
+            <div class="stat-card">
+                <span>Skills Practised</span>
+                <strong id="skills-assessed">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Tasks Completed</span>
+                <strong id="tasks-completed">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Practice Streak</span>
+                <strong id="dashboard-streak">0 days</strong>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="panel">
+                <h3>Career Goal</h3>
+                <p id="career-goal">No career selected yet.</p>
+                <button class="text-btn" onclick="showPage('careers')">Choose Career →</button>
+            </div>
+            <div class="panel">
+                <h3>Your Next Step</h3>
+                <p id="next-step">Complete an assessment to get started.</p>
+                <button class="text-btn" onclick="showPage('practice')">Go to Practice Lab →</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Skill Overview</h3>
+            <div id="skill-overview"></div>
+        </div>
+    </section>
+
+    <!-- CAREERS -->
+    <section id="careers" class="page">
+        <div class="section-heading">
+            <span class="eyebrow">EXPLORE YOUR OPTIONS</span>
+            <h2>Choose Your Career Path</h2>
+            <p>Select a career to explore its required skills and practical activities.</p>
+        </div>
+
+        <div class="career-grid">
+            <article class="career-card">
+                <span class="career-icon">💻</span>
+                <h3>Software Developer</h3>
+                <p>Build programming, database and problem-solving abilities.</p>
+                <button class="primary-btn" onclick="selectCareer('Software Developer')">Explore Career</button>
+            </article>
+            <article class="career-card">
+                <span class="career-icon">📊</span>
+                <h3>Data Analyst</h3>
+                <p>Develop data interpretation, SQL and analytical thinking skills.</p>
+                <button class="primary-btn" onclick="selectCareer('Data Analyst')">Explore Career</button>
+            </article>
+            <article class="career-card">
+                <span class="career-icon">🎨</span>
+                <h3>UI/UX Designer</h3>
+                <p>Practise design decisions, user research and creative thinking.</p>
+                <button class="primary-btn" onclick="selectCareer('UI/UX Designer')">Explore Career</button>
+            </article>
+            <article class="career-card">
+                <span class="career-icon">📱</span>
+                <h3>Digital Marketer</h3>
+                <p>Build content, marketing, audience and analytics skills.</p>
+                <button class="primary-btn" onclick="selectCareer('Digital Marketer')">Explore Career</button>
+            </article>
+        </div>
+
+        <div id="career-details" class="panel hidden"></div>
+    </section>
+
+    <!-- ASSESSMENT -->
+    <section id="assessment" class="page">
+        <div class="section-heading">
+            <span class="eyebrow">KNOW YOUR CURRENT LEVEL</span>
+            <h2>Skill Assessment</h2>
+            <p>Answer honestly. Your results help identify areas that need practice.</p>
+        </div>
+
+        <div class="panel">
+            <div id="assessment-container">
+                <p>Select a career first to begin your assessment.</p>
+                <button class="primary-btn" onclick="showPage('careers')">Choose Career</button>
+            </div>
+            <div id="assessment-results"></div>
+        </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="page">
+        <div class="section-heading">
+            <span class="eyebrow">YOUR ASSESSMENT</span>
+            <h2>Assessment Results</h2>
+        </div>
+        <div id="results-container" class="panel">
+            Complete an assessment to view your results.
+        </div>
+    </section>
+
+    <!-- PRACTICE -->
+    <section id="practice" class="page">
+        <div class="section-heading">
+            <span class="eyebrow">LEARN BY DOING</span>
+            <h2>Interactive Practice Lab</h2>
+            <p>Choose a skill, attempt a practical challenge and receive feedback.</p>
+        </div>
+
+        <div id="practice-skill-list" class="practice-skill-grid"></div>
+
+        <div id="practice-details" class="panel practice-details">
+            <p>Select a skill above to begin a practical session.</p>
+        </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap" class="page">
+        <div class="section-heading">
+            <span class="eyebrow">YOUR DEVELOPMENT PLAN</span>
+            <h2>Skill Development Roadmap</h2>
+            <p>Complete practical sessions to move forward in your learning journey.</p>
+        </div>
+        <div id="roadmap-container" class="panel">
+            Select a career to generate your roadmap.
+        </div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="progress" class="page">
+        <div class="section-heading">
+            <span class="eyebrow">YOUR IMPROVEMENT</span>
+            <h2>Progress Tracker</h2>
+            <p>Review your practice history and reflect on your learning.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>Practice Sessions</span>
+                <strong id="practice-count">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Challenges Completed</span>
+                <strong id="challenge-count">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>Current Streak</span>
+                <strong id="streak-count">0</strong>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Skill Performance</h3>
+            <div id="progress-history"></div>
+        </div>
+
+        <div class="panel">
+            <h3>Weekly Reflection</h3>
+            <p>What did you learn? What would you like to improve next?</p>
+            <textarea id="weekly-reflection" rows="5" placeholder="Write your reflection here..."></textarea>
+            <button class="primary-btn" onclick="saveReflection()">Save Reflection</button>
+            <p id="reflection-message" class="success-message"></p>
+        </div>
+
+        <div class="panel danger-panel">
+            <h3>Reset Learning Data</h3>
+            <p>This clears your saved practice records, assessments and profile from this browser.</p>
+            <button class="danger-btn" onclick="resetAllData()">Reset All Data</button>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>ReSkill — Understand your skills. Practise with purpose. Track your growth.</p>
+    <small>Student project prototype. Progress is saved locally in this browser.</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
